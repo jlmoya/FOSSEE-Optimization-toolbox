@@ -20,6 +20,10 @@ list_functions = [ 'linearprog';
                    'matintlinprog';
                    'mpsintlinprog';
                    'fotversion';
+                   'solveintqp';
+                   'inter_fminunc';
+                   'inter_fminbnd';
+                   'inter_fmincon';
 ];
 addinter(libFOSSEE_Optimizat_path + filesep() + 'libFOSSEE_Optimization_Toolbox' + getdynlibext(), 'libFOSSEE_Optimization_Toolbox', list_functions);
 // remove temp. variables on stack
