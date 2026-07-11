@@ -49,6 +49,8 @@ Linker_Flag = libs_pc;
 // (derived via the version-independent 'current' symlink).
 gcc_lib = stripblanks(unix_g("dirname $(ls /opt/homebrew/lib/gcc/current/gcc/*/*/libemutls_w.a 2>/dev/null | head -1)"));
 if gcc_lib <> "" then Linker_Flag = Linker_Flag + " -L" + gcc_lib; end
+// Bonmin/openblas also pull -lgfortran, which lives in the top-level current gcc lib dir.
+if isdir("/opt/homebrew/lib/gcc/current") then Linker_Flag = Linker_Flag + " -L/opt/homebrew/lib/gcc/current"; end
 disp("CFLAGS: " + C_Flags);
 disp("LIBS  : " + Linker_Flag);
 
