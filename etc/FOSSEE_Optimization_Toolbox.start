@@ -43,7 +43,10 @@ elseif getos()=="Darwin" then
 	thirdparty_libs = ["Clp"; "ClpSolver"; "Osi"; "OsiClp"; "OsiCommonTests"; "CoinUtils"; "Cgl"; "Sym"; "OsiSym"; "coinblas"; "coinlapack"; "coinmumps"; "ipopt"; "Cbc"; "bonmin"];		
 	thirdparty_lib_paths = fullpath(lib_dir+"/" + "lib" + thirdparty_libs+".dylib");
 	for thirdparty_lib_path = thirdparty_lib_paths'
-		link(thirdparty_lib_path);
+		// macOS arm64 port: the bundled thirdparty/Mac tree does not exist; skip the
+		// missing dylibs. The gateway is linked against the Homebrew kegs (ipopt/clp/cbc),
+		// whose absolute install_names let dlopen resolve them when the gateway loads.
+		if isfile(thirdparty_lib_path) then link(thirdparty_lib_path); end
 	end
 else
     //lib_path = root_tlbx + "/thirdparty/linux/lib/" + Version;
@@ -75,7 +78,7 @@ if ( %t ) then
 if or(getscilabmode() == ["NW";"STD"]) then
         mprintf("\tLoad help\n");
         path_addchapter = pathconvert(root_tlbx+"/jar");
-        if ( isdir(path_addchapter) <> [] ) then
+        if isdir(path_addchapter) then
                 add_help_chapter("FOSSEE_Optimization_Toolbox", path_addchapter, %F);
                 clear add_help_chapter;
         end

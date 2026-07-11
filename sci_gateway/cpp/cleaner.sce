@@ -10,8 +10,8 @@ if fileinfo('loader.sce') <> [] then
   mdelete('loader.sce');
 end
 // ------------------------------------------------------
-if fileinfo('libFOSSEE_Optimization_Toolbox.so') <> [] then
-  mdelete('libFOSSEE_Optimization_Toolbox.so');
+if fileinfo('libFOSSEE_Optimization_Toolbox.dylib') <> [] then
+  mdelete('libFOSSEE_Optimization_Toolbox.dylib');
 end
 // ------------------------------------------------------
 if fileinfo('libFOSSEE_Optimization_Toolbox.cpp') <> [] then

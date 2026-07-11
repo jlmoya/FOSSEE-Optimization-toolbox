@@ -19,10 +19,6 @@ int libFOSSEE_Optimization_Toolbox(wchar_t* _pwstFuncName)
     if(wcscmp(_pwstFuncName, L"solveminconp") == 0){ addCFunction(L"solveminconp", &sci_solveminconp, MODULE_NAME); }
     if(wcscmp(_pwstFuncName, L"matintlinprog") == 0){ addCFunction(L"matintlinprog", &sci_matintlinprog, MODULE_NAME); }
     if(wcscmp(_pwstFuncName, L"mpsintlinprog") == 0){ addCFunction(L"mpsintlinprog", &sci_mpsintlinprog, MODULE_NAME); }
-    if(wcscmp(_pwstFuncName, L"solveintqp") == 0){ addCFunction(L"solveintqp", &sci_solveintqp, MODULE_NAME); }
-    if(wcscmp(_pwstFuncName, L"inter_fminunc") == 0){ addCFunction(L"inter_fminunc", &cpp_intfminunc, MODULE_NAME); }
-    if(wcscmp(_pwstFuncName, L"inter_fminbnd") == 0){ addCFunction(L"inter_fminbnd", &cpp_intfminbnd, MODULE_NAME); }
-    if(wcscmp(_pwstFuncName, L"inter_fmincon") == 0){ addCFunction(L"inter_fmincon", &cpp_intfmincon, MODULE_NAME); }
     if(wcscmp(_pwstFuncName, L"fotversion") == 0){ addCFunction(L"fotversion", &sci_fotversion, MODULE_NAME); }
 
     return 1;

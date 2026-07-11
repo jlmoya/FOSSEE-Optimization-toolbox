@@ -7,3 +7,6 @@
 /macros/lib
 /macros/names
 /sci_gateway/cpp/libFOSSEE_Optimization_Toolbox.so
+
+# macOS build artifacts
+/sci_gateway/cpp/*.dylib

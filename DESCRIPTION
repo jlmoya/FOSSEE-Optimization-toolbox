@@ -1,85 +1,38 @@
-// Modify this file to provide a description of your toolbox.
-// This file is used by Atoms GUI in scilab, to show information about the toolbox.
-//
-// Note that it will NOT be used when publishing your toolbox on http://atoms.scilab.org;
-// the present file is only used if you distribute your toolbox yourself.
-// On the http://atoms.scilab.org site, only the information you provide there is used.
-//
-//
-// Lines starting with // are comments
-// (you can remove all the comments designed to help you)
-// Lines starting with a space are continuation of the previous field.
-// Empty lines separate fields.
+Toolbox: FOSSEE_Optimization_Toolbox
 
+Title: FOSSEE Optimization Toolbox
 
-// Unique identifier for this toolbox.
-// It must be alphanumeric, start with a letter and contain neither space
-// nor special characters other than underscore or dash.
-Toolbox: toolbox_skeleton
+Summary: Interface to the COIN-OR optimization solvers - linear, quadratic, nonlinear and integer programming (LP, QP, NLP, MILP).
 
-// Human-friendly name for your toolbox
-Title: Toolbox Skeleton
+Version: 0.4.1
 
-// One-line description for your toolbox
-Summary: Skeleton of a valid atoms package
+Author: FOSSEE, IIT Bombay
 
-// Version number, in format 'major.minor.patch', or
-// 'major.minor.patch', where all fields are numbers.
-// If you are just starting your toolbox, you should use '0.1' or '0.1.0'.
-// Use '1.0' or '1.0.0' for a tested, good quality first version.
-Version: 0.1.0
+Maintainer: FOSSEE <toolbox@scilab.in>
 
-// Name(s) of the author(s) of this toolbox.
-// They are usually the original copyright holders
-// (persons or entities)
-Author: Your Name
-  Other Author
+Category: Optimization
 
-// Name(s) and email address(es) of the person(s) maintaining this toolbox
-Maintainer: Your Name <name@address.com>
-  Other Maintainer <othername@address.com>
+Entity: FOSSEE, IIT Bombay
 
-// Categories that this toolbox belongs to.
-// The toolbox will appear in the Scilab Atoms GUI
-// under the categories that you select here.
-Category: biology - Robotic_2
- CatB - SScat2
- biology - modelisation_III
+WebSite: https://gitlab.com/jlmoya/FOSSEE-Optimization-toolbox
 
-// Name of the institution (company, university, lab...) who has developped the toolbox.
-// If you developped the toolbox as an individual, then just enter "private individual"
-Entity: Scilab Enterprises
+License: CeCILL-2.1
 
-// Optional website that has more information about this toolbox
-WebSite: http://www.scilab.org
-
-// License under which the toolbox will be published
-License: GPL 2.0
-
-// Version of Scilab supported by this toolbox,
-// prefixed by =, >= ...
 ScilabVersion: >= 6.0
 
-// Other toolbox(es) that must be installed in order
-// this toolboxes to work. Atoms will automatically ensure that
-// the dependent toolboxes listed here are installed on the user's
-// Scilab installation.
-// Each toolbox dependency must be in format:
-//    <operator> <toolbox name> <toolbox version|any>
-// where operator can be: ~, >, <, >=, <=
-// If multiple dependencies, put one per line (starting each line with a space)
-Depends: 
+Depends:
 
-// Creation date
-Date: 2016-03-01
+Date: 2026-07-11
 
-Description: Succinct presentation of this toolbox.
-
- It should cover:
- - What problem the toolbox solves,
- - If it requires any third-party software or hardware,
-   and how to install them,
- - Some basics about how to use it, such as an example of use.
- but ensuring that each line starts with a space.
-
-
+Description: macOS arm64 / Scilab 2027 port of the FOSSEE Optimization Toolbox.
+ A front-end to the COIN-OR optimization solvers:
+ - linear and quadratic programming via Clp (fot_linprog, fot_quadprog),
+ - nonlinear programming - unconstrained, bounded and constrained - via Ipopt
+   (fot_fminunc, fot_fminbnd, fot_fmincon),
+ - integer linear programming via Cbc (fot_intlinprog).
+ The solvers are provided by Homebrew: install them with
+   brew install ipopt clp cbc
+ and build the native gateway with  scilab -f build_macos.sce.
+ The Bonmin-backed integer nonlinear functions (fot_intfmincon, fot_intfminunc,
+ fot_intfminbnd, fot_intquadprog) require a COIN-OR Bonmin build and are handled
+ separately (Phase 2).

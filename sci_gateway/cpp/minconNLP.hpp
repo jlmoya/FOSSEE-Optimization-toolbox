@@ -22,7 +22,7 @@ class minconNLP : public TNLP
 
 	scilabEnv env_;					//Scilab Environment Variable
 
-	scilabEnv in_;					//Scilab input pointer Variable
+	scilabVar* in_;					//Scilab input pointer Variable
 
   	Index numVars_;	                 //Number of input variables
 

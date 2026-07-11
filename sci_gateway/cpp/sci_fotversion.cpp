@@ -7,7 +7,7 @@
 #include "OsiConfig.h"
 //#include "SymConfig.h"
 #include "IpoptConfig.h"
-#include "BonminConfig.h"
+//#include "BonminConfig.h"   // Bonmin deferred to Phase 2 (not on Homebrew; needs a source build)
 #include "stdio.h"
 
 #ifdef _MSC_VER
@@ -57,7 +57,7 @@ int sci_fotversion(scilabEnv env, int nin, scilabVar* in, int nopt, scilabOpt op
 	char osiver[]=OSI_VERSION;
 	//char symver[]=SYMPHONY_VERSION;
 	char ipover[]=IPOPT_VERSION;
-	char bonver[]=BONMIN_VERSION;
+	//char bonver[]=BONMIN_VERSION;   // Phase 2
 	
 	sciprint("\n\nLibraries used in toolbox:\n");	
 	sciprint(" CLP: %s\n",clpver);
@@ -65,7 +65,7 @@ int sci_fotversion(scilabEnv env, int nin, scilabVar* in, int nopt, scilabOpt op
 	sciprint(" IPOPT (with Mumps): %s\n",ipover);
 	sciprint(" OSI: %s\n",osiver);
 	sciprint(" CBC: %s\n",cbcver); 
-	sciprint(" Bonmin: %s\n",bonver);
+	sciprint(" Bonmin: (not built - Phase 2)\n");
 	return 0;
 }
 }
