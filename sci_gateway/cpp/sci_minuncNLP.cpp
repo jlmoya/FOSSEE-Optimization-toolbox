@@ -38,7 +38,7 @@ minuncNLP::~minuncNLP()
 bool minuncNLP::getScilabFunc(scilabVar* out, const Number* x, wchar_t* name, int nin, int nout)
 {
 	
-	scilabVar* funcIn = (scilabVar*)malloc(sizeof(double) * (numVars_) * 1);
+	scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * 3);
 	funcIn[0] = scilab_createDoubleMatrix2d(env_, 1, numVars_, 0);
 	scilab_setDoubleArray(env_, funcIn[0], x);
 
@@ -116,7 +116,7 @@ bool minuncNLP::eval_jac_g(Index n, const Number* x, bool new_x,Index m, Index n
 //get value of objective function at vector x
 bool minuncNLP::eval_f(Index n, const Number* x, bool new_x, Number& obj_value)
 {
-	scilabVar* out = (scilabVar*)malloc(sizeof(double) * (numVars_+2) * 1);
+	scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * 2);
 	#if LOCAL_DEBUG
 		printf("Calling eval_f\n");
 	#endif	
@@ -166,7 +166,7 @@ bool minuncNLP::eval_grad_f(Index n, const Number* x, bool new_x, Number* grad_f
 		printf("eval_grad_f started\n");
 	#endif	
 	
-	scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 1);
+	scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * 2);
   	double check = 0;
   	if (flag1_==0)
   	{	
@@ -174,7 +174,7 @@ bool minuncNLP::eval_grad_f(Index n, const Number* x, bool new_x, Number* grad_f
 		#if LOCAL_DEBUG
 			printf("in the gradhess block\n");
 		#endif	
-		scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 1);
+		scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * 3);
 		funcIn[0] = scilab_createDoubleMatrix2d(env_, 1, numVars_, 0);
 		scilab_setDoubleArray(env_, funcIn[0], x);
 		double t= 1;
@@ -265,7 +265,7 @@ bool minuncNLP::eval_h(Index n, const Number* x, bool new_x,Number obj_factor, I
 		printf("eval_h started\n");
 	#endif
 
-	scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 1);
+	scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * 2);
 	double check;
 	if (values==NULL)
 	{
@@ -289,7 +289,7 @@ bool minuncNLP::eval_h(Index n, const Number* x, bool new_x,Number obj_factor, I
 			#if LOCAL_DEBUG
 				printf("in the gradhess block\n");
 			#endif	
-			scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 1);
+			scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * 3);
 			funcIn[0] = scilab_createDoubleMatrix2d(env_, 1, numVars_, 0);
 			scilab_setDoubleArray(env_, funcIn[0], x);
 			double t= 2;

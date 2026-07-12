@@ -37,7 +37,7 @@ minbndTMINLP::~minbndTMINLP()
 bool minbndTMINLP::getScilabFunc(Index n, scilabVar* out, const Number* x, wchar_t* name, int nin, int nout)
 {
 	
-	scilabVar* funcIn = (scilabVar*)malloc(sizeof(double) * (numVars_) * 1);
+	scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * 3);
 	funcIn[0] = scilab_createDoubleMatrix2d(env_, 1, n, 0);
 	scilab_setDoubleArray(env_, funcIn[0], x);
 
@@ -151,7 +151,7 @@ bool minbndTMINLP::eval_jac_g(Index n, const Number* x, bool new_x,Index m, Inde
 //get value of objective function at vector x
 bool minbndTMINLP::eval_f(Index n,  const Number* x, bool new_x, Number& obj_value)	
 {	
-  	scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 1);
+  	scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * 2);
 	
 	#if LOCAL_DEBUG
 		printf("Calling eval_f\n");
@@ -204,10 +204,10 @@ bool minbndTMINLP::eval_grad_f(Index n, const Number* x, bool new_x, Number* gra
 	#endif	
 
 	const Number *xNew=x;
-	scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 2);
+	scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * 2);
   	double check = 0;
 
-	scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 2);
+	scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * 3);
 	funcIn[0] = scilab_createDoubleMatrix2d(env_, 1, n, 0);
 	scilab_setDoubleArray(env_, funcIn[0], x);
 
@@ -317,10 +317,10 @@ bool minbndTMINLP::eval_h(Index n,  const Number* x, bool new_x,Number obj_facto
 		#if LOCAL_DEBUG
 			printf("in the gradhess block\n");
 		#endif	
-		scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 2);
+		scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * 2);
 	  	double check = 0;
 
-		scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 2);
+		scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * 3);
 		funcIn[0] = scilab_createDoubleMatrix2d(env_, 1, n, 0);
 		scilab_setDoubleArray(env_, funcIn[0], x);
 

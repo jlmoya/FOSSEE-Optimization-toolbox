@@ -131,13 +131,13 @@ bool minconNLP::get_starting_point(Index n, bool init_x, Number* x,bool init_z, 
 bool minconNLP::eval_f(Index n, const Number* x, bool new_x, Number& obj_value)
 {	
 
-	scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 1);
+	scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * 2);
 
   	double check;
 	double obj=0;
 	
 	const Number *xNew=x;
-	scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 1);
+	scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * 3);
 	funcIn[0] = scilab_createDoubleMatrix2d(env_, 1, numVars_, 0);
 	scilab_setDoubleArray(env_, funcIn[0], x);
 
@@ -177,10 +177,10 @@ bool minconNLP::eval_f(Index n, const Number* x, bool new_x, Number& obj_value)
 //get value of gradient of objective function at vector x.
 bool minconNLP::eval_grad_f(Index n, const Number* x, bool new_x, Number* grad_f)
 {
-	scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) );
+	scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * 2);
 	const Number *xNew=x;
 	
-	scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 1);
+	scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * 3);
 	funcIn[0] = scilab_createDoubleMatrix2d(env_, 1, numVars_, 0);
 	scilab_setDoubleArray(env_, funcIn[0], x);
 
@@ -245,10 +245,10 @@ bool minconNLP::eval_g(Index n, const Number* x, bool new_x, Index m, Number* g)
 			double check;
 
 
-			scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) );
+			scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * 2);
 
 			
-			scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 1);
+			scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * 3);
 			funcIn[0] = scilab_createDoubleMatrix2d(env_, 1, numVars_, 0);
 			scilab_setDoubleArray(env_, funcIn[0], x);
 
@@ -347,11 +347,11 @@ bool minconNLP::eval_jac_g(Index n, const Number* x, bool new_x,Index m, Index n
     			if(nonlinCon_!=0)
     			{
 
-					scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) );
+					scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * 2);
   					double check = 0;
     				
     				const Number *xNew=x;
-					scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 1);
+					scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * 3);
 					funcIn[0] = scilab_createDoubleMatrix2d(env_, 1, numVars_, 0);
 					scilab_setDoubleArray(env_, funcIn[0], x);
     				
@@ -425,7 +425,7 @@ bool minconNLP::eval_jac_g(Index n, const Number* x, bool new_x,Index m, Index n
 bool minconNLP::eval_h(Index n, const Number* x, bool new_x,Number obj_factor, Index m, const Number* lambda,bool new_lambda, Index nele_hess, Index* iRow,Index* jCol, Number* values)
 {
 
-	scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 1);
+	scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * 2);
    
 	if (values==NULL)
 	{

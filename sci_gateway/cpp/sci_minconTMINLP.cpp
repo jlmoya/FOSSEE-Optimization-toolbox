@@ -132,7 +132,7 @@ bool minconTMINLP::get_starting_point(Index n, bool init_x, Number* x,bool init_
 //get value of objective function at vector x
 bool minconTMINLP::eval_f(Index n, const Number* x, bool new_x, Number& obj_value)
 {	
-	scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 1);
+	scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * 2);
 	#if LOCAL_DEBUG
 		printf("Calling eval_f\n");
 	#endif	
@@ -140,7 +140,7 @@ bool minconTMINLP::eval_f(Index n, const Number* x, bool new_x, Number& obj_valu
 	double obj=0;
 	
 	const Number *xNew=x;
-	scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 1);
+	scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * 3);
 	funcIn[0] = scilab_createDoubleMatrix2d(env_, 1, numVars_, 0);
 	scilab_setDoubleArray(env_, funcIn[0], x);
 
@@ -180,12 +180,12 @@ bool minconTMINLP::eval_f(Index n, const Number* x, bool new_x, Number& obj_valu
 //get value of gradient of objective function at vector x.
 bool minconTMINLP::eval_grad_f(Index n, const Number* x, bool new_x, Number* grad_f)
 {
-	scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) );
+	scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * 2);
 	const Number *xNew=x;
 	#if LOCAL_DEBUG
 		printf("grad_f obtained\n");
 	#endif
-	scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 1);
+	scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * 3);
 	funcIn[0] = scilab_createDoubleMatrix2d(env_, 1, numVars_, 0);
 	scilab_setDoubleArray(env_, funcIn[0], x);
 
@@ -248,11 +248,11 @@ bool minconTMINLP::eval_g(Index n, const Number* x, bool new_x, Index m, Number*
 		double check;
 
 
-		scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) );
+		scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * 2);
 		#if LOCAL_DEBUG
 			printf("g obtained\n");
 		#endif
-		scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 1);
+		scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * 3);
 		funcIn[0] = scilab_createDoubleMatrix2d(env_, 1, numVars_, 0);
 		scilab_setDoubleArray(env_, funcIn[0], x);
 
@@ -331,10 +331,10 @@ bool minconTMINLP::eval_jac_g(Index n, const Number* x, bool new_x,Index m, Inde
 			double* resj;
 
 
-			scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 2);
+			scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * 2);
 		  	double check = 0;
 
-			scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 2);
+			scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * 3);
 			funcIn[0] = scilab_createDoubleMatrix2d(env_, 1, numVars_, 0);
 			scilab_setDoubleArray(env_, funcIn[0], x);
 
@@ -421,7 +421,7 @@ bool minconTMINLP::eval_h(Index n, const Number* x, bool new_x,Number obj_factor
 		}
 	  	
 		double check;
-		scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 2);
+		scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * 2);
 
 		// 3 inputs written below (funcIn[0]=x, [1]=obj_factor, [2]=lambda); size by 3.
 		// numVars_*numCons_+1 was < 3 for a 1-variable, 1-constraint problem -> funcIn[2] OOB.

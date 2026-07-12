@@ -139,13 +139,13 @@ bool minuncTMINLP::eval_f(Index n, const Number* x, bool new_x, Number& obj_valu
 {
 	double obj=0;
 
-	scilabVar* out = (scilabVar*)malloc(sizeof(double) * (numVars_) * 2);
+	scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * 2);
 	#if LOCAL_DEBUG
 		printf("Calling eval_f\n");
 	#endif	
   	double check;
 
-	scilabVar* funcIn = (scilabVar*)malloc(sizeof(double) * (numVars_) * 2);
+	scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * 3);
 	funcIn[0] = scilab_createDoubleMatrix2d(env_, 1, numVars_, 0);
 	scilab_setDoubleArray(env_, funcIn[0], x);
 
@@ -183,10 +183,10 @@ bool minuncTMINLP::eval_grad_f(Index n, const Number* x, bool new_x, Number* gra
 		printf("eval_grad_f started\n");
 	#endif	
 
-	scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 2);
+	scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * 2);
   	double check = 0;
 
-	scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 2);
+	scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * 3);
 	funcIn[0] = scilab_createDoubleMatrix2d(env_, 1, numVars_, 0);
 	scilab_setDoubleArray(env_, funcIn[0], x);
 
@@ -263,7 +263,7 @@ bool minuncTMINLP::eval_h(Index n, const Number* x, bool new_x,Number obj_factor
 		printf("eval_h started\n");
 	#endif
 
-	scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 2);
+	scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * 2);
 	double check;
 	if (values==NULL)
 	{
@@ -286,10 +286,10 @@ bool minuncTMINLP::eval_h(Index n, const Number* x, bool new_x,Number obj_factor
 		#if LOCAL_DEBUG
 			printf("in the gradhess block\n");
 		#endif	
-		scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 2);
+		scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * 2);
 	  	double check = 0;
 
-		scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 2);
+		scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * 3);
 		funcIn[0] = scilab_createDoubleMatrix2d(env_, 1, numVars_, 0);
 		scilab_setDoubleArray(env_, funcIn[0], x);
 
