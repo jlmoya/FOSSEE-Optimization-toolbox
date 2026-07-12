@@ -69,9 +69,12 @@ bool QuadNLP::eval_f(Index n, const Number* x, bool new_x, Number& obj_value){
 	unsigned int i,j;
 	obj_value=0;
 
-	for (i=0;i<=n;i++){
-		for (j=0;j<=n;j++){
-			obj_value+=0.5*x[i]*x[j]*qMatrix_[n*i+j];		
+	// n variables => valid indices are 0..n-1. The original <=n over-read x[n],
+	// lMatrix_[n] and qMatrix_[n*n+...] past their ends; the garbage was sometimes
+	// NaN, which made Ipopt abort with "Invalid number" (and then crash downstream).
+	for (i=0;i<n;i++){
+		for (j=0;j<n;j++){
+			obj_value+=0.5*x[i]*x[j]*qMatrix_[n*i+j];
 			}
 		obj_value+=x[i]*lMatrix_[i];
 		}
@@ -186,7 +189,6 @@ bool QuadNLP::eval_h(Index n, const Number* x, bool new_x,
 				}
 			}
 		}
-    printf("Reached end of eval_h");
 	return true;
 	}
 

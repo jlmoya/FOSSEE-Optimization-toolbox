@@ -214,13 +214,15 @@ int sci_solveqp(scilabEnv env, int nin, scilabVar* in, int nopt, scilabOpt opt, 
 
 	
 
-	if (rstatus >= 0 | rstatus <= 7){
-		fX = Prob->getX();
-		ObjVal = Prob->getObjVal();
+	fX = Prob->getX();
+	ObjVal = Prob->getObjVal();
+
+	// getX() is NULL when Ipopt aborted before finalize_solution ran (e.g. an
+	// invalid number in the QP). The old guard was a tautology (rstatus>=0 | rstatus<=7
+	// is always true), so it dereferenced the NULL fX and crashed; return an empty
+	// solution instead.
+	if (fX != NULL){
 		iteration = (double)app->Statistics()->IterationCount();
-
-
-			
 		out[0] = scilab_createDoubleMatrix2d(env, 1, nVars, 0);
 		scilab_setDoubleArray(env, out[0], fX);
 		out[1] = scilab_createDouble(env, ObjVal);
@@ -231,8 +233,6 @@ int sci_solveqp(scilabEnv env, int nin, scilabVar* in, int nopt, scilabOpt opt, 
 	else
 	{
 		out[0] = scilab_createDoubleMatrix2d(env, 0, 0, 0);
-		scilab_setDoubleArray(env, out[0], fX);
-
 		out[1] = scilab_createDouble(env, ObjVal);
 		out[2] = scilab_createDouble(env, rstatus);
 		out[3] = scilab_createDouble(env, iteration);
