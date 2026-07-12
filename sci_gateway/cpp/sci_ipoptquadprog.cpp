@@ -252,7 +252,7 @@ int sci_solveqp(scilabEnv env, int nin, scilabVar* in, int nopt, scilabOpt opt, 
 		scilab_setDoubleArray(env, out[5], Zu);
 
 		out[6] = scilab_createDoubleMatrix2d(env, 1, nCons, 0);
-		scilab_setDoubleArray(env, out[5], Lambda);
+		scilab_setDoubleArray(env, out[6], Lambda);
 
 	}
 
