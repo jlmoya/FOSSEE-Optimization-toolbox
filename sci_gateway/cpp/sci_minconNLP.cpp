@@ -451,7 +451,11 @@ bool minconNLP::eval_h(Index n, const Number* x, bool new_x,Number obj_factor, I
 		const Number *lambdaNew=lambda;
     	double objfac=obj_factor;
 
-		scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 1);
+		// funcIn holds 3 inputs (x, obj_factor, lambda) - size by 3, NOT numVars_.
+		// For numVars_ < 3 (e.g. a 2-variable problem) the old numVars_ size made
+		// funcIn[2] a heap-buffer overflow that corrupted Ipopt's memory and crashed
+		// the solve inside curr_nlp_error a few iterations later.
+		scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * 3);
 		funcIn[0] = scilab_createDoubleMatrix2d(env_, 1, numVars_, 0);
 		scilab_setDoubleArray(env_, funcIn[0], x);
         funcIn[1] = scilab_createDouble(env_, objfac);
@@ -491,8 +495,7 @@ bool minconNLP::eval_h(Index n, const Number* x, bool new_x,Number obj_factor, I
 				for (Index col=0; col < numVars_; ++col)
 				{
 					values[index++]=resCh[numVars_*row+col];
-					printf("hessian element [%d, %d] = %f\n",row, col, values[numVars_*row+col]);
-					
+
 				}
 			}
 		}

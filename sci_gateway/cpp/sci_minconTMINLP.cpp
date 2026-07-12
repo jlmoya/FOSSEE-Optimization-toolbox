@@ -423,7 +423,9 @@ bool minconTMINLP::eval_h(Index n, const Number* x, bool new_x,Number obj_factor
 		double check;
 		scilabVar* out = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_) * 2);
 
-		scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * (numVars_ * numCons_ + 1));
+		// 3 inputs written below (funcIn[0]=x, [1]=obj_factor, [2]=lambda); size by 3.
+		// numVars_*numCons_+1 was < 3 for a 1-variable, 1-constraint problem -> funcIn[2] OOB.
+		scilabVar* funcIn = (scilabVar*)malloc(sizeof(scilabVar) * 3);
 
 		funcIn[0] = scilab_createDoubleMatrix2d(env_, 1, n, 0);
 		scilab_setDoubleArray(env_, funcIn[0], x);
