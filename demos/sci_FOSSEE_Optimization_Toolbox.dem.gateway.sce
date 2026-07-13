@@ -11,6 +11,28 @@
 
 demopath = get_absolute_file_path("sci_FOSSEE_Optimization_Toolbox.dem.gateway.sce");
 
-subdemolist = ["Linprog","linprog.dem.sce";"Intlinprog","intlinprog.dem.sce";"Symphony", "symphony.dem.sce"; "SymphonyMat", "symphonymat.dem.sce"; "Quadprog", "quadprog.dem.sce"; "QuadprogMat", "quadprogmat.dem.sce"; "Intquadprog","intquadprog.dem.sce"; "Lsqlin","lsqlin.dem.sce"; "Lsqnonneg","lsqnonneg.dem.sce"; "Fminunc","fminunc.dem.sce"; "Intfminunc","intfminunc.dem.sce"; "Fminbnd","fminbnd.dem.sce"; "Intfminbnd","intfminbnd.dem.sce"; "Fmincon","fmincon.dem.sce"; "Intfmincon","intfmincon.dem.sce"];
+// The demo files carry the fot_ prefix (only lsqnonneg does not); the old list
+// pointed at pre-rename names, so 14 of 15 entries resolved to missing files.
+// Symphony/SymphonyMat are omitted: that backend is not built on macOS.
+subdemolist = [
+    "Linprog",      "fot_linprog.dem.sce"
+    "Intlinprog",   "fot_intlinprog.dem.sce"
+    "Quadprog",     "fot_quadprog.dem.sce"
+    "QuadprogCLP",  "fot_quadprogCLP.dem.sce"
+    "QuadprogMat",  "fot_quadprogmat.dem.sce"
+    "Intquadprog",  "fot_intquadprog.dem.sce"
+    "Lsqlin",       "fot_lsqlin.dem.sce"
+    "Lsqnonlin",    "fot_lsqnonlin.dem.sce"
+    "Lsqnonneg",    "lsqnonneg.dem.sce"
+    "Fminunc",      "fot_fminunc.dem.sce"
+    "Intfminunc",   "fot_intfminunc.dem.sce"
+    "Fminbnd",      "fot_fminbnd.dem.sce"
+    "Intfminbnd",   "fot_intfminbnd.dem.sce"
+    "Fmincon",      "fot_fmincon.dem.sce"
+    "Intfmincon",   "fot_intfmincon.dem.sce"
+    "Fminimax",     "fot_fminimax.dem.sce"
+    "Intfminimax",  "fot_intfminimax.dem.sce"
+    "Fgoalattain",  "fot_fgoalattain.dem.sce"
+];
 
 subdemolist(:,2) = demopath + subdemolist(:,2);
