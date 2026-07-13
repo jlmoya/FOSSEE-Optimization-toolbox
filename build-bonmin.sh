@@ -38,5 +38,29 @@ for real in "$PREFIX"/lib/libbonmin*.4.8.9.dylib; do
     install_name_tool -id "$PREFIX/lib/$(basename "$real")" "$real"
 done
 
+# The -id above only fixes each dylib's OWN name. Inter-library dependencies
+# (LC_LOAD_DYLIB) can still carry a build-time prefix -- libbonminampl links
+# libbonmin, and a stale /tmp path there is a time bomb: it survives until the
+# next reboot wipes /tmp, then every dlopen of the toolbox fails. Rewrite any
+# libbonmin* dependency that does not already live in $PREFIX/lib.
+for real in "$PREFIX"/lib/libbonmin*.4.8.9.dylib; do
+    otool -L "$real" | tail -n +2 | awk '{print $1}' | while read -r dep; do
+        case "$dep" in
+            */libbonmin*.dylib)
+                if [ "$(dirname "$dep")" != "$PREFIX/lib" ]; then
+                    install_name_tool -change "$dep" "$PREFIX/lib/$(basename "$dep")" "$real"
+                fi
+                ;;
+        esac
+    done
+done
+
+# Fail loudly rather than ship a dylib that only works until the next reboot.
+if otool -L "$PREFIX"/lib/libbonmin*.dylib | grep -q '/tmp/'; then
+    echo "ERROR: a bonmin dylib still references /tmp after relocation:" >&2
+    otool -L "$PREFIX"/lib/libbonmin*.dylib | grep '/tmp/' >&2
+    exit 1
+fi
+
 rm -rf "$WORK"
 echo "Bonmin $BONMIN_VER installed to $PREFIX - rebuild the toolbox with build_macos.sce for Phase 2."
