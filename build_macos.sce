@@ -103,4 +103,9 @@ tbx_builder_macros(tb_dir);
 tbx_build_loader(tb_dir);
 
 disp("=== FOSSEE Optimization Toolbox: Phase-1 macOS build finished ===");
-quit;
+// Only quit when this script IS the entry point. tbx_build sets
+// TBX_NESTED_BUILD before exec'ing us; quitting there would kill the
+// whole 54-toolbox rebuild loop, not just this build.
+if ~exists("TBX_NESTED_BUILD") then
+    quit;
+end
